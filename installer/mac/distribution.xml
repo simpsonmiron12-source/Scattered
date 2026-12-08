@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Scattered by OCR Audio - macOS installer layout (used by productbuild in the cloud build) -->
+<installer-gui-script minSpecVersion="2">
+    <title>Scattered by OCR Audio</title>
+    <organization>com.ocraudio</organization>
+    <background file="background.png" alignment="bottomleft" scaling="none" mime-type="image/png"/>
+    <background-darkAqua file="background.png" alignment="bottomleft" scaling="none" mime-type="image/png"/>
+    <welcome file="welcome.html" mime-type="text/html"/>
+    <conclusion file="conclusion.html" mime-type="text/html"/>
+    <options customize="allow" require-scripts="false" hostArchitectures="arm64,x86_64"/>
+    <domains enable_localSystem="true"/>
+
+    <choices-outline>
+        <line choice="vst3"/>
+        <line choice="au"/>
+        <line choice="app"/>
+    </choices-outline>
+
+    <choice id="vst3" title="VST3 plugin" description="For Ableton Live, FL Studio, Cubase, Studio One, Reaper, Bitwig. Installs to /Library/Audio/Plug-Ins/VST3.">
+        <pkg-ref id="com.ocraudio.scattered.vst3"/>
+    </choice>
+    <choice id="au" title="Audio Unit" description="For Logic Pro and GarageBand. Installs to /Library/Audio/Plug-Ins/Components.">
+        <pkg-ref id="com.ocraudio.scattered.au"/>
+    </choice>
+    <choice id="app" title="Standalone app" description="Use Scattered without a DAW. Installs to /Applications.">
+        <pkg-ref id="com.ocraudio.scattered.app"/>
+    </choice>
+
+    <pkg-ref id="com.ocraudio.scattered.vst3">Scattered-VST3.pkg</pkg-ref>
+    <pkg-ref id="com.ocraudio.scattered.au">Scattered-AU.pkg</pkg-ref>
+    <pkg-ref id="com.ocraudio.scattered.app">Scattered-App.pkg</pkg-ref>
+</installer-gui-script>

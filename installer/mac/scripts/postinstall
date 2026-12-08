@@ -1,0 +1,4 @@
+#!/bin/bash
+# Make Logic / GarageBand notice the new Audio Unit right away.
+killall -9 AudioComponentRegistrar 2>/dev/null || true
+exit 0
